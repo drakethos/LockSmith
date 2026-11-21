@@ -3,6 +3,7 @@ using System.IO;
 using BepInEx;
 using BepInEx.Logging;
 using DrakeModsLibs;
+using DrakeModsLibs.Defense;
 using HarmonyLib;
 using Jotunn;
 using Jotunn.Managers;
@@ -45,9 +46,14 @@ namespace LockSmith
 
 
             PrefabManager.OnVanillaPrefabsAvailable += OnVanillaPrefabs;
-            _harmony.PatchAll();
+            // DrakeModsLibs' ModGuard: each patch class is applied on its own (one that cannot be applied is skipped and
+            // named, not fatal), runtime errors are attributed to the mod that threw them, and
+            // BepInEx/DrakeMods-compat-report.txt lists which other mods touch the same methods.
+            var guard = ModGuard.Create(ModName, GUID, Version, typeof(LockSmith).Assembly, _harmony, Logger);
+            guard.PatchAll();
             // One-liner: scan optional ward/cheat mods and apply their soft patches.
-            CompatibilityManager.Initialize(_harmony);
+            guard.Try("soft-dependency compat modules", () => CompatibilityManager.Initialize(_harmony));
+            guard.Arm();
             Logger.LogInfo($"{ModName} {Version} Awake.");
         }
 
