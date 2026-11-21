@@ -45,9 +45,14 @@ namespace LockSmith
 
 
             PrefabManager.OnVanillaPrefabsAvailable += OnVanillaPrefabs;
-            _harmony.PatchAll();
+            // Defensive host: patch classes are applied one by one, runtime errors are attributed to the mod that
+            // threw them, and BepInEx/DrakeMods-compat-report.txt lists which other mods touch the same methods.
+            var guard = global::LockSmith.Defense.ModGuard.Create(ModName, GUID, Version, typeof(LockSmith).Assembly, _harmony, Logger);
+            guard.ReportTo = "the mod's Hexium page (https://valheim.hexium.gg/mods/DrakeMods/LockSmith, Threads tab) or drakethos@gmail.com";
+            guard.PatchAll();
             // One-liner: scan optional ward/cheat mods and apply their soft patches.
-            CompatibilityManager.Initialize(_harmony);
+            guard.Try("soft-dependency compat modules", () => CompatibilityManager.Initialize(_harmony));
+            guard.Arm();
             Logger.LogInfo($"{ModName} {Version} Awake.");
         }
 

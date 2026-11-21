@@ -149,40 +149,56 @@ internal sealed class ArcaneWardModule : IWardCompatModule
     /// </summary>
     private static bool DoorInteractGate(Door __instance, Humanoid character, bool hold)
     {
-        _ = character;
-        _ = hold;
-
-        if (SafeAllowsDoor(__instance))
+        try
         {
-            if (!_loggedDoorAllow)
+            _ = character;
+            _ = hold;
+
+            if (SafeAllowsDoor(__instance))
             {
-                _loggedDoorAllow = true;
-                LockSmith.Log?.LogInfo("Compat ArcaneWard: LockSmith door bypassed Arcane interact block.");
+                if (!_loggedDoorAllow)
+                {
+                    _loggedDoorAllow = true;
+                    LockSmith.Log?.LogInfo("Compat ArcaneWard: LockSmith door bypassed Arcane interact block.");
+                }
+
+                return true;
             }
 
+            return CallAwBool(_awDoorBlock, __instance);
+        }
+        catch (System.Exception __guardEx)
+        {
+            global::LockSmith.Defense.ModGuard.PatchFailed("ArcaneWardModule.DoorInteractGate", __guardEx);
             return true;
         }
-
-        return CallAwBool(_awDoorBlock, __instance);
     }
 
     private static bool ContainerInteractGate(Container __instance, Humanoid character, bool hold)
     {
-        _ = character;
-        _ = hold;
-
-        if (SafeAllowsContainer(__instance))
+        try
         {
-            if (!_loggedContainerAllow)
+            _ = character;
+            _ = hold;
+
+            if (SafeAllowsContainer(__instance))
             {
-                _loggedContainerAllow = true;
-                LockSmith.Log?.LogInfo("Compat ArcaneWard: LockSmith chest bypassed Arcane interact block.");
+                if (!_loggedContainerAllow)
+                {
+                    _loggedContainerAllow = true;
+                    LockSmith.Log?.LogInfo("Compat ArcaneWard: LockSmith chest bypassed Arcane interact block.");
+                }
+
+                return true;
             }
 
+            return CallAwBool(_awContainerBlock, __instance);
+        }
+        catch (System.Exception __guardEx)
+        {
+            global::LockSmith.Defense.ModGuard.PatchFailed("ArcaneWardModule.ContainerInteractGate", __guardEx);
             return true;
         }
-
-        return CallAwBool(_awContainerBlock, __instance);
     }
 
     private static bool CallAwBool(MethodInfo? aw, UnityEngine.Object piece)

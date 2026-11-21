@@ -18,7 +18,7 @@ internal static class PrivateAreaAwakePatch
         }
         catch (Exception ex)
         {
-            LockSmith.Log?.LogError($"Ward RPC bind failed: {ex}");
+            global::LockSmith.Defense.ModGuard.PatchFailed("Ward RPC bind", ex);
         }
     }
 }

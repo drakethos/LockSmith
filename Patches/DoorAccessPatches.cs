@@ -25,7 +25,7 @@ public static class DoorAccessPatches
             if (_loggedAwakeFault)
                 return;
             _loggedAwakeFault = true;
-            LockSmith.Log?.LogError($"Door.Awake LockSmith RPC register failed: {ex}");
+            global::LockSmith.Defense.ModGuard.PatchFailed("Door.Awake RPC register", ex);
         }
     }
 
@@ -81,7 +81,7 @@ public static class DoorAccessPatches
             if (!_loggedInteractFault)
             {
                 _loggedInteractFault = true;
-                LockSmith.Log?.LogError($"Door.Interact LockSmith prefix failed: {ex}");
+                global::LockSmith.Defense.ModGuard.PatchFailed("Door.Interact prefix", ex);
             }
         }
 
@@ -103,7 +103,7 @@ public static class DoorAccessPatches
         }
         catch (System.Exception ex)
         {
-            LockSmith.Log?.LogError($"Door.Interact LockSmith postfix failed: {ex}");
+            global::LockSmith.Defense.ModGuard.PatchFailed("Door.Interact postfix", ex);
         }
     }
 
@@ -136,7 +136,7 @@ public static class DoorAccessPatches
             if (!_loggedHoverFault)
             {
                 _loggedHoverFault = true;
-                LockSmith.Log?.LogError($"Door.GetHoverText LockSmith prefix failed: {ex}");
+                global::LockSmith.Defense.ModGuard.PatchFailed("Door.GetHoverText prefix", ex);
             }
         }
 
@@ -166,7 +166,7 @@ public static class DoorAccessPatches
             if (!_loggedHoverFault)
             {
                 _loggedHoverFault = true;
-                LockSmith.Log?.LogError($"Door.GetHoverText LockSmith postfix failed: {ex}");
+                global::LockSmith.Defense.ModGuard.PatchFailed("Door.GetHoverText postfix", ex);
             }
         }
     }

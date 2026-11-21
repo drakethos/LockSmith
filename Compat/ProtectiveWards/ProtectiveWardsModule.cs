@@ -167,21 +167,29 @@ internal sealed class ProtectiveWardsModule : IWardCompatModule
         ref bool __result,
         ref bool __state)
     {
-        _ = hold;
-        _ = alt;
-
-        if (SafeAllowsDoor(__instance))
+        try
         {
-            if (!_loggedDoorAllow)
+            _ = hold;
+            _ = alt;
+
+            if (SafeAllowsDoor(__instance))
             {
-                _loggedDoorAllow = true;
-                LockSmith.Log?.LogInfo("Compat ProtectiveWards: LockSmith door bypassed PW interact block.");
+                if (!_loggedDoorAllow)
+                {
+                    _loggedDoorAllow = true;
+                    LockSmith.Log?.LogInfo("Compat ProtectiveWards: LockSmith door bypassed PW interact block.");
+                }
+
+                return true;
             }
 
+            return CallPwInteractPrefix(_pwDoorBlock, __instance, character, ref __result, ref __state);
+        }
+        catch (System.Exception __guardEx)
+        {
+            global::LockSmith.Defense.ModGuard.PatchFailed("ProtectiveWardsModule.DoorInteractGate", __guardEx);
             return true;
         }
-
-        return CallPwInteractPrefix(_pwDoorBlock, __instance, character, ref __result, ref __state);
     }
 
     private static bool ContainerInteractGate(
@@ -192,21 +200,29 @@ internal sealed class ProtectiveWardsModule : IWardCompatModule
         ref bool __result,
         ref bool __state)
     {
-        _ = hold;
-        _ = alt;
-
-        if (SafeAllowsContainer(__instance))
+        try
         {
-            if (!_loggedContainerAllow)
+            _ = hold;
+            _ = alt;
+
+            if (SafeAllowsContainer(__instance))
             {
-                _loggedContainerAllow = true;
-                LockSmith.Log?.LogInfo("Compat ProtectiveWards: LockSmith chest bypassed PW interact block.");
+                if (!_loggedContainerAllow)
+                {
+                    _loggedContainerAllow = true;
+                    LockSmith.Log?.LogInfo("Compat ProtectiveWards: LockSmith chest bypassed PW interact block.");
+                }
+
+                return true;
             }
 
+            return CallPwInteractPrefix(_pwContainerBlock, __instance, character, ref __result, ref __state);
+        }
+        catch (System.Exception __guardEx)
+        {
+            global::LockSmith.Defense.ModGuard.PatchFailed("ProtectiveWardsModule.ContainerInteractGate", __guardEx);
             return true;
         }
-
-        return CallPwInteractPrefix(_pwContainerBlock, __instance, character, ref __result, ref __state);
     }
 
     private static bool CallPwInteractPrefix(
@@ -362,7 +378,7 @@ internal sealed class ProtectiveWardsModule : IWardCompatModule
 
     private static MethodInfo? FindFullProtectionNestedPrefix(string nestedTypeName)
     {
-        var outer = AccessTools.TypeByName(FullProtectionTypeName);
+        var outer = global::LockSmith.Compat.CompatTypes.Find(FullProtectionTypeName);
         if (outer == null)
         {
             LockSmith.Log?.LogWarning($"Compat ProtectiveWards: {FullProtectionTypeName} not found.");
@@ -461,7 +477,7 @@ internal sealed class ProtectiveWardsModule : IWardCompatModule
 
         try
         {
-            var pwType = AccessTools.TypeByName(PwTypeName);
+            var pwType = global::LockSmith.Compat.CompatTypes.Find(PwTypeName);
             if (pwType == null)
                 return;
 
@@ -479,7 +495,7 @@ internal sealed class ProtectiveWardsModule : IWardCompatModule
                 new[] { typeof(PrivateArea), typeof(Player) });
             _findProtectedWard = AccessTools.Method(pwType, "FindProtectedWard", new[] { typeof(Vector3) });
 
-            _connectedAccessModeType = AccessTools.TypeByName("ProtectiveWards.WardConnectedAccessMode")
+            _connectedAccessModeType = global::LockSmith.Compat.CompatTypes.Find("ProtectiveWards.WardConnectedAccessMode")
                                        ?? pwType.GetNestedType("WardConnectedAccessMode", BindingFlags.Public | BindingFlags.NonPublic);
             if (_connectedAccessModeType != null)
             {

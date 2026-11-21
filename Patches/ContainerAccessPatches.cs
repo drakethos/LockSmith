@@ -26,7 +26,7 @@ public static class ContainerAccessPatches
         }
         catch (System.Exception ex)
         {
-            LockSmith.Log?.LogError($"Container.Awake LockSmith RPC register failed: {ex}");
+            global::LockSmith.Defense.ModGuard.PatchFailed("Container.Awake RPC register", ex);
         }
     }
 
@@ -50,7 +50,7 @@ public static class ContainerAccessPatches
             if (!_loggedCheckAccessFault)
             {
                 _loggedCheckAccessFault = true;
-                LockSmith.Log?.LogError($"Container.CheckAccess LockSmith prefix failed: {ex}");
+                global::LockSmith.Defense.ModGuard.PatchFailed("Container.CheckAccess prefix", ex);
             }
 
             return true;
@@ -112,7 +112,7 @@ public static class ContainerAccessPatches
             if (!_loggedInteractFault)
             {
                 _loggedInteractFault = true;
-                LockSmith.Log?.LogError($"Container.Interact LockSmith prefix failed: {ex}");
+                global::LockSmith.Defense.ModGuard.PatchFailed("Container.Interact prefix", ex);
             }
         }
 
@@ -134,7 +134,7 @@ public static class ContainerAccessPatches
         }
         catch (System.Exception ex)
         {
-            LockSmith.Log?.LogError($"Container.Interact LockSmith postfix failed: {ex}");
+            global::LockSmith.Defense.ModGuard.PatchFailed("Container.Interact postfix", ex);
         }
     }
 
@@ -156,7 +156,7 @@ public static class ContainerAccessPatches
         }
         catch (System.Exception ex)
         {
-            LockSmith.Log?.LogError($"Container.TakeAll LockSmith prefix failed: {ex}");
+            global::LockSmith.Defense.ModGuard.PatchFailed("Container.TakeAll prefix", ex);
         }
     }
 
@@ -175,7 +175,7 @@ public static class ContainerAccessPatches
         }
         catch (System.Exception ex)
         {
-            LockSmith.Log?.LogError($"Container.TakeAll LockSmith postfix failed: {ex}");
+            global::LockSmith.Defense.ModGuard.PatchFailed("Container.TakeAll postfix", ex);
         }
     }
 
@@ -216,7 +216,7 @@ public static class ContainerAccessPatches
             if (!_loggedHoverFault)
             {
                 _loggedHoverFault = true;
-                LockSmith.Log?.LogError($"Container.GetHoverText LockSmith prefix failed: {ex}");
+                global::LockSmith.Defense.ModGuard.PatchFailed("Container.GetHoverText prefix", ex);
             }
         }
 
@@ -246,7 +246,7 @@ public static class ContainerAccessPatches
             if (!_loggedHoverFault)
             {
                 _loggedHoverFault = true;
-                LockSmith.Log?.LogError($"Container.GetHoverText LockSmith postfix failed: {ex}");
+                global::LockSmith.Defense.ModGuard.PatchFailed("Container.GetHoverText postfix", ex);
             }
         }
     }

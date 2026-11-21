@@ -154,34 +154,50 @@ internal sealed class WardIsLoveModule : IWardCompatModule
     /// </summary>
     private static bool DoorInteractGate(Door __instance, Humanoid character, bool hold)
     {
-        if (SafeAllowsDoor(__instance))
+        try
         {
-            if (!_loggedDoorAllow)
+            if (SafeAllowsDoor(__instance))
             {
-                _loggedDoorAllow = true;
-                LockSmith.Log?.LogInfo("Compat WardIsLove: LockSmith door bypassed WIL interact block.");
+                if (!_loggedDoorAllow)
+                {
+                    _loggedDoorAllow = true;
+                    LockSmith.Log?.LogInfo("Compat WardIsLove: LockSmith door bypassed WIL interact block.");
+                }
+
+                return true;
             }
 
+            return CallWilBool(_wilDoorBlock, __instance, character, hold);
+        }
+        catch (System.Exception __guardEx)
+        {
+            global::LockSmith.Defense.ModGuard.PatchFailed("WardIsLoveModule.DoorInteractGate", __guardEx);
             return true;
         }
-
-        return CallWilBool(_wilDoorBlock, __instance, character, hold);
     }
 
     private static bool ContainerInteractGate(Container __instance, Humanoid character, bool hold)
     {
-        if (SafeAllowsContainer(__instance))
+        try
         {
-            if (!_loggedContainerAllow)
+            if (SafeAllowsContainer(__instance))
             {
-                _loggedContainerAllow = true;
-                LockSmith.Log?.LogInfo("Compat WardIsLove: LockSmith chest bypassed WIL interact block.");
+                if (!_loggedContainerAllow)
+                {
+                    _loggedContainerAllow = true;
+                    LockSmith.Log?.LogInfo("Compat WardIsLove: LockSmith chest bypassed WIL interact block.");
+                }
+
+                return true;
             }
 
+            return CallWilBool(_wilContainerBlock, __instance, character, hold);
+        }
+        catch (System.Exception __guardEx)
+        {
+            global::LockSmith.Defense.ModGuard.PatchFailed("WardIsLoveModule.ContainerInteractGate", __guardEx);
             return true;
         }
-
-        return CallWilBool(_wilContainerBlock, __instance, character, hold);
     }
 
     private static void DoorHoverGate(Door __instance, ref string __result)
@@ -312,7 +328,7 @@ internal sealed class WardIsLoveModule : IWardCompatModule
 
     private static MethodInfo? FindWilMethod(string typeName, string methodName)
     {
-        var type = AccessTools.TypeByName(typeName);
+        var type = global::LockSmith.Compat.CompatTypes.Find(typeName);
         var method = type == null ? null : AccessTools.Method(type, methodName);
         if (method == null)
             LockSmith.Log?.LogWarning($"Compat WardIsLove: {typeName}.{methodName} not found.");
@@ -416,10 +432,10 @@ internal sealed class WardIsLoveModule : IWardCompatModule
 
         try
         {
-            var apiType = AccessTools.TypeByName("WardIsLove.API.API")
-                           ?? AccessTools.TypeByName("WardIsLove.API");
-            var wardType = AccessTools.TypeByName("WardIsLove.Util.WardMonoscript");
-            var customType = AccessTools.TypeByName("WardIsLove.Util.CustomCheck");
+            var apiType = global::LockSmith.Compat.CompatTypes.Find("WardIsLove.API.API")
+                           ?? global::LockSmith.Compat.CompatTypes.Find("WardIsLove.API");
+            var wardType = global::LockSmith.Compat.CompatTypes.Find("WardIsLove.Util.WardMonoscript");
+            var customType = global::LockSmith.Compat.CompatTypes.Find("WardIsLove.Util.CustomCheck");
 
             if (apiType == null || wardType == null)
                 return;

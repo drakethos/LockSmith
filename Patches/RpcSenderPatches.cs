@@ -46,7 +46,7 @@ internal static class RoutedRpcSenderPatch
         }
         catch (Exception ex)
         {
-            LockSmith.Log?.LogWarning($"Routed RPC sender check skipped: {ex.Message}");
+            global::LockSmith.Defense.ModGuard.PatchFailed("Routed RPC sender check", ex);
             return true;
         }
     }
