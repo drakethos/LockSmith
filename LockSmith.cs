@@ -14,7 +14,8 @@ namespace LockSmith
 {
     [BepInPlugin(GUID, ModName, Version)]
     [BepInDependency(Main.ModGuid)]
-    [BepInDependency(CustomizeLibsPlugin.GUID)]
+    // DrakeModsLibs is compiled into this mod. Soft: loads the Libs settings plugin (and an old standalone Libs) first.
+    [BepInDependency(CustomizeLibsPlugin.GUID, BepInDependency.DependencyFlags.SoftDependency)]
     // SoftDependency = optional load-order only. Missing plugins do not block LockSmith.
     [BepInDependency(CompatibilityManager.SoftGuids.WardIsLove, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(CompatibilityManager.SoftGuids.ProtectiveWards, BepInDependency.DependencyFlags.SoftDependency)]
@@ -31,6 +32,7 @@ namespace LockSmith
 
         private void Awake()
         {
+            DrakeModsLibs.DrakeLibs.Attach(this);
             Instance = this;
             Log = Logger;
 

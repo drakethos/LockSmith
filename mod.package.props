@@ -11,10 +11,11 @@
     <Description>Share chests and doors behind your ward without adding people to it. One Lock menu (Shift+E): public/private, Join list, guests, Personal/Team chests.</Description>
     <WebsiteUrl>https://github.com/drakethos/LockSmith</WebsiteUrl>
     <DeployAfterTargets>CopyArtItemsToOutput</DeployAfterTargets>
+    <!-- DrakeModsLibs is compiled into this mod's DLL (DrakeModsLibs/Embed); players don't install DrakeModsLibs. -->
+    <EmbedDrakeModsLibs>true</EmbedDrakeModsLibs>
   </PropertyGroup>
   <ItemGroup>
     <ThunderstoreDependency Include="denikson-BepInExPack_Valheim-5.4.2350" />
     <ThunderstoreDependency Include="ValheimModding-Jotunn-2.30.0" />
-    <ThunderstoreDependency Include="DrakeMods-DrakeModsLibs-1.0.6" />
   </ItemGroup>
 </Project>
