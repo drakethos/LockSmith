@@ -33,6 +33,7 @@ namespace LockSmith
         private void Awake()
         {
             DrakeModsLibs.DrakeLibs.Attach(this);
+            // No DrakeLibs.Use(): this mod needs none of the Libs item patches (UI, sync and piece tabs need none).
             Instance = this;
             Log = Logger;
 
