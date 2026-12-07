@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Quieter compatibility report.** `BepInEx/DrakeMods-compat-report.txt` is written only when something actually goes wrong, no longer marks shared methods as `[RISK]`, and no longer wipes itself on Linux.
 
 - **Defensive against other mods (ModGuard).** Each Harmony patch class is applied on its own: one that cannot be applied (game update, another mod's transpiler) is skipped and named in the log, and the rest of LockSmith still loads. Errors on methods LockSmith patches are logged as `[Error origin: <mod>]` with the mod whose code threw, once per distinct error; a LockSmith patch error names its patch and the game method still runs. The ward-mod bridges (WardIsLove, ProtectiveWards, Arcane Ward) fall back to the ward mod's own check if they fail, and look up the ward mod's types without HarmonyX "Could not find type" warnings. `BepInEx/DrakeMods-compat-report.txt` lists loaded plugins and shared methods; send it with `LogOutput.log` when reporting a conflict. The guard is built into this DLL, so no newer DrakeModsLibs is needed.
 
