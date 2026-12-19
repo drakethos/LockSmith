@@ -1,0 +1,10 @@
+{
+    "name": "LockSmith",
+    "version_number": "0.6.4",
+    "author": "DrakeMods",
+    "description": "Share chests and doors behind your ward without adding people to it. One Lock menu (Shift+E): public/private, Join list, guests, Personal/Team chests.",
+    "website_url": "https://github.com/drakethos/LockSmith",
+    "dependencies": [ "denikson-BepInExPack_Valheim-5.4.2350",
+        "ValheimModding-Jotunn-2.30.0",
+        "DrakeMods-DrakeModsLibs-1.0.6" ]
+}
