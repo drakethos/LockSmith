@@ -27,7 +27,7 @@ Ward-friendly access for Valheim bases:
 
 Press **Shift+E** (the game's AltPlace key + Use) on a chest or door you have access to. A small **Lock menu** opens with buttons for everything. No key needed, and no combos to learn.
 
-**Requires (everyone on the server):** [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/), [Jotunn](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/), [DrakeModsLibs](https://thunderstore.io/c/valheim/p/DrakeMods/DrakeModsLibs/)
+**Requires (everyone on the server):** [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/), [DrakeModsLibs](https://thunderstore.io/c/valheim/p/DrakeMods/DrakeModsLibs/)
 
 Install folder:
 
