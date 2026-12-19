@@ -4,23 +4,19 @@ using BepInEx;
 using BepInEx.Logging;
 using DrakeModsLibs;
 using HarmonyLib;
-using Jotunn;
-using Jotunn.Managers;
-using Jotunn.Utils;
+using DrakesForge.Runtime;
 using LockSmith.Access;
 using LockSmith.Compat;
 
 namespace LockSmith
 {
     [BepInPlugin(GUID, ModName, Version)]
-    [BepInDependency(Main.ModGuid)]
     [BepInDependency(CustomizeLibsPlugin.GUID)]
     // SoftDependency = optional load-order only. Missing plugins do not block LockSmith.
     [BepInDependency(CompatibilityManager.SoftGuids.WardIsLove, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(CompatibilityManager.SoftGuids.ProtectiveWards, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(CompatibilityManager.SoftGuids.ArcaneWard, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(CompatibilityManager.SoftGuids.DevCommands, BepInDependency.DependencyFlags.SoftDependency)]
-    [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Minor)]
     public partial class LockSmith : BaseUnityPlugin
     {
         public static LockSmith Instance { get; private set; } = null!;
@@ -44,7 +40,9 @@ namespace LockSmith
 
 
 
-            PrefabManager.OnVanillaPrefabsAvailable += OnVanillaPrefabs;
+            // Forge (compiled in) must make Valheim's assets loadable before its loader starts: from Awake.
+            ForgeContent.Init();
+            ForgeContent.PrefabsAvailable += OnVanillaPrefabs;
             _harmony.PatchAll();
             // One-liner: scan optional ward/cheat mods and apply their soft patches.
             CompatibilityManager.Initialize(_harmony);
@@ -79,7 +77,7 @@ namespace LockSmith
 
         private void OnVanillaPrefabs()
         {
-            PrefabManager.OnVanillaPrefabsAvailable -= OnVanillaPrefabs;
+            ForgeContent.PrefabsAvailable -= OnVanillaPrefabs;
             try
             {
                 LockSmithLocalization.Register();

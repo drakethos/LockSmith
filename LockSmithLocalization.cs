@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Jotunn.Managers;
+using DrakeModsLibs.Content;
 
 namespace LockSmith;
 
@@ -54,9 +54,7 @@ public static class LockSmithLocalization
 
     public static void Register()
     {
-        var localization = LocalizationManager.Instance.GetLocalization();
-
-        localization.AddTranslation("English", new Dictionary<string, string>
+        DrakeLocalization.Add("English", new Dictionary<string, string>
         {
             { InventoryTabTitleToken, "Lock" },
             { InventoryHintPhraseToken, "configure lock tool" },

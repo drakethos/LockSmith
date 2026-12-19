@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+env:
+  # DrakesAssetForge commit whose Forge/Embed/DrakesForge.Content.targets is compiled into LockSmith (no Jotunn).
+  # Same pin as DrakesItemShop; must be pushed to drakethos/DrakesAssetForge before tagging.
+  FORGE_REF: f0eef949907ea0d42da50dc4da6095b558ccce5c
+
 jobs:
   build-and-release:
     # ubuntu-22.04: mono-complete + nuget are pre-installed.
@@ -24,6 +29,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Checkout DrakesAssetForge (Forge content API, compiled in)
+        uses: actions/checkout@v4
+        with:
+          repository: drakethos/DrakesAssetForge
+          ref: ${{ env.FORGE_REF }}
+          path: forge
 
       # ── Version from mod.package.props (must match release tag v{Version}) ───
       - name: Resolve release version
@@ -68,7 +80,6 @@ jobs:
       #    • Microsoft.NETFramework.ReferenceAssemblies.net48 — official .NET 4.8
       #      BCL + Facades/netstandard.dll; its .targets sets TargetFrameworkRootPath
       #      and disables FrameworkPathOverride so the build uses real MS assemblies.
-      #    • JotunnLib — Jotunn.dll + JotunnLib.props (corlib HintPaths)
       #    • Pfhoenix.Valheim.ModProjectReferences — game DLLs for compile refs
       #  DrakeModsLibs (ArtItemLoader + DrakeConfigSync) is built from git below.
       - name: Restore NuGet packages
@@ -82,7 +93,6 @@ jobs:
       #      publicized_assemblies/                  ← PublicizedAssembliesPath
       #    ci_valheim/BepInEx/core/                  ← BepInExPath
       #
-      #  VALHEIM_INSTALL=ci_valheim satisfies JotunnLib's Paths.props HintPaths.
       # ────────────────────────────────────────────────────────────────────────
       - name: Stage game DLLs from Pfhoenix package
         run: |
@@ -169,6 +179,7 @@ jobs:
             /p:CorlibPath="$MANAGED" \
             /p:PublicizedAssembliesPath="$MANAGED/publicized_assemblies" \
             /p:WorkshopLibsDll="$WORKSHOP_LIBS_DLL" \
+            /p:DrakesForgeContentTargets="$(pwd)/forge/Forge/Embed/DrakesForge.Content.targets" \
             /p:Version="${{ steps.ver.outputs.version }}" \
             /t:Build \
             /v:minimal

@@ -1,9 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Jotunn.Configs;
-using Jotunn.Entities;
-using Jotunn.Managers;
+using DrakesForge.Runtime;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -127,7 +125,7 @@ public static class PublicPieceRegistration
             return;
 
         _hooksInstalled = true;
-        PieceManager.OnPiecesRegistered += OnPiecesRegistered;
+        ForgeContent.Registered += OnPiecesRegistered;
 
         if (!_delayedScanStarted && LockSmith.Instance != null)
         {
@@ -231,7 +229,7 @@ public static class PublicPieceRegistration
     private static RegisterResult TryRegisterClone(string donorName, bool forceAllow)
     {
         var publicName = donorName + PrefabSuffix;
-        if (RegisteredPublicPrefabs.Contains(publicName) || PieceManager.Instance.GetPiece(publicName) != null)
+        if (RegisteredPublicPrefabs.Contains(publicName) || ForgeContent.GetPiece(publicName) != null)
         {
             RegisteredPublicPrefabs.Add(publicName);
             return RegisterResult.Skipped;
@@ -240,7 +238,7 @@ public static class PublicPieceRegistration
         GameObject? donor = null;
         try
         {
-            donor = PrefabManager.Instance.GetPrefab(donorName);
+            donor = ForgeContent.GetPrefab(donorName);
         }
         catch
         {
@@ -272,9 +270,9 @@ public static class PublicPieceRegistration
                 return RegisterResult.Skipped;
 
             var displayName = BuildDisplayName(piece);
-            var config = new PieceConfig
+            var config = new ForgePieceConfig
             {
-                PieceTable = PieceTables.Hammer,
+                PieceTable = "Hammer",
                 Category = HammerCategory,
                 Enabled = true,
                 Name = displayName,
@@ -287,7 +285,7 @@ public static class PublicPieceRegistration
 
             EnsurePublicCategory();
 
-            var custom = new CustomPiece(publicName, donorName, config);
+            var custom = new ForgePiece(publicName, donorName, config);
             if (custom.PiecePrefab == null || custom.Piece == null)
             {
                 LockSmith.Log?.LogWarning($"Public pieces: CustomPiece failed for '{donorName}'.");
@@ -298,7 +296,7 @@ public static class PublicPieceRegistration
             StampPublicIdentity(custom.PiecePrefab, custom.Piece);
             custom.Piece.m_name = displayName;
 
-            if (!PieceManager.Instance.AddPiece(custom))
+            if (!ForgeContent.AddPiece(custom))
             {
                 LockSmith.Log?.LogWarning($"Public pieces: AddPiece rejected '{publicName}'.");
                 return RegisterResult.Skipped;
@@ -438,7 +436,7 @@ public static class PublicPieceRegistration
         }
     }
 
-    private static void CopyRequirements(Piece piece, PieceConfig config)
+    private static void CopyRequirements(Piece piece, ForgePieceConfig config)
     {
         if (piece.m_resources == null)
             return;
@@ -456,7 +454,7 @@ public static class PublicPieceRegistration
             if (string.IsNullOrEmpty(itemName))
                 continue;
 
-            config.AddRequirement(new RequirementConfig
+            config.AddRequirement(new ForgeRequirement
             {
                 Item = itemName,
                 Amount = Math.Max(1, req.m_amount),
@@ -466,7 +464,7 @@ public static class PublicPieceRegistration
         }
     }
 
-    private static void CopyCraftingStation(Piece piece, PieceConfig config)
+    private static void CopyCraftingStation(Piece piece, ForgePieceConfig config)
     {
         if (piece.m_craftingStation == null || !piece.m_craftingStation)
             return;
@@ -487,14 +485,14 @@ public static class PublicPieceRegistration
 
         try
         {
-            // Valheim 1.0 / Jotunn: register the tab before AddPiece so the new-style hammer UI shows it.
-            PieceManager.Instance.AddPieceCategory(HammerCategory);
+            // Valheim 1.0: register the tab before AddPiece so the new-style hammer UI shows it.
+            ForgeContent.AddPieceCategory(HammerCategory, "$" + LockSmithLocalization.PieceCategoryPublicToken);
             _categoryEnsured = true;
             LockSmith.Log?.LogInfo($"Public pieces: hammer category '{HammerCategory}' registered.");
         }
         catch (Exception ex)
         {
-            // Category string on PieceConfig still works in many Jotunn builds; keep going.
+            // Category string on PieceConfig still works in many builds; keep going.
             LockSmith.Log?.LogWarning($"Public pieces: AddPieceCategory('{HammerCategory}') failed: {ex.Message}");
             _categoryEnsured = true;
         }

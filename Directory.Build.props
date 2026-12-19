@@ -1,5 +1,6 @@
 <Project>
-  <!-- environment.props is loaded by Jotunn Paths.props via SolutionDir (before Directory.Build continues). Do not Import it again here. -->
+  <!-- environment.props (Jotunn used to load it via SolutionDir; now imported here). -->
+  <Import Project="$(MSBuildThisFileDirectory)environment.props" Condition="Exists('$(MSBuildThisFileDirectory)environment.props')" />
   <Import Project="$(MSBuildThisFileDirectory)mod.package.props" Condition="Exists('$(MSBuildThisFileDirectory)mod.package.props')" />
   <!-- CI checks out this repo alone — use NuGet net48 reference assemblies. -->
   <PropertyGroup Condition="'$(CI_NET48_FWPATH)' != ''">
