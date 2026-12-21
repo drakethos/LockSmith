@@ -1,13 +1,86 @@
 {
   "name": "P2-01 a real stranger is refused a warded private chest",
-  "description": "Player 1 builds a private chest inside its ward. Player 2 (no ward access) presses E on it for real: the chest does not open and stays private.",
+  "description": "Alice builds a private chest inside her ward. Bob (a different player, no ward access) presses E on it for real: the chest does not open and stays private. Played as two identities in one game (play-as); the old version needed a dedicated server and a real second client.",
   "steps": [
-    { "do": "ping", "on": "player2", "connectTimeout": 120 },
-    "myWardedChest()",
-    "player2Presses()",
-    { "do": "check", "on": "player2", "check": "uiVisible", "name": "InventoryGui", "expect": false, "label": "the chest does not open for Player 2" },
-    { "do": "hook", "name": "lock.isPublic", "args": { "target": "chest" }, "expect": false, "label": "and it is still private" },
-    { "do": "closeUi", "on": "player2" }
+    {
+      "do": "playAs",
+      "who": "Alice"
+    },
+    {
+      "do": "place",
+      "prefab": "piece_chest_wood",
+      "dz": 2.5,
+      "as": "chest"
+    },
+    {
+      "do": "spawn",
+      "prefab": "guard_stone",
+      "dz": -2,
+      "owner": "Alice",
+      "enabled": true,
+      "radius": 15,
+      "as": "ward"
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "hook",
+      "name": "lock.isPublic",
+      "args": {
+        "target": "chest"
+      },
+      "expect": false,
+      "label": "starts private"
+    },
+    {
+      "do": "playAs",
+      "who": "Bob"
+    },
+    {
+      "do": "closeUi"
+    },
+    {
+      "do": "face",
+      "target": "chest"
+    },
+    {
+      "do": "interact",
+      "target": "chest"
+    },
+    {
+      "do": "wait",
+      "seconds": 0.4
+    },
+    {
+      "do": "check",
+      "check": "uiVisible",
+      "name": "InventoryGui",
+      "expect": false,
+      "label": "the chest does not open for Bob"
+    },
+    {
+      "do": "closeUi"
+    },
+    {
+      "do": "hook",
+      "name": "lock.isPublic",
+      "args": {
+        "target": "chest"
+      },
+      "expect": false,
+      "label": "and it is still private"
+    },
+    {
+      "do": "playAs",
+      "who": "me"
+    }
   ],
-  "asserts": [ { "check": "noErrors", "source": "LockSmith" } ]
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "LockSmith"
+    }
+  ]
 }
